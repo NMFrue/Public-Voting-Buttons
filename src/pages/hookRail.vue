@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
+import BackToOverview from '@/components/BackToOverview.vue'
 import HookRailRatingCard from '@/components/VotingElements/HookRailRatingCard.vue'
 import { exampleQuestions } from '@/data/exampleQuestions'
 
@@ -54,6 +55,8 @@ function updateDirection(answer, direction) {
         @update:direction="updateDirection(statement.answer, $event)"
       />
     </section>
+
+    <BackToOverview />
   </div>
 </template>
 

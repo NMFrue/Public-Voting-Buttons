@@ -13,12 +13,13 @@
       v-bind="propsToPass"
     />
 
-    <router-link to="/">Zurück zur Startseite</router-link>
+    <BackToOverview />
 </div>
 </template>
 
 <script setup>
 import { defineProps } from 'vue'
+import BackToOverview from './BackToOverview.vue'
 
 const props = defineProps({
   repeattimes: {
@@ -61,6 +62,7 @@ const props = defineProps({
 	margin-left: auto;
 	margin-right: auto;
 	margin-top: 0;
+	padding-bottom: 24px;
 }
 
 

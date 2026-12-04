@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import BackToOverview from '@/components/BackToOverview.vue'
 import CompactSmileyWeights from '@/components/VotingElements/CompactSmileyWeights.vue'
 import SmileyScaleRatingCard from '@/components/VotingElements/SmileyScaleRatingCard.vue'
 import { exampleQuestions } from '@/data/exampleQuestions'
@@ -44,6 +45,8 @@ const question = computed(() =>
         </template>
       </SmileyScaleRatingCard>
     </section>
+
+    <BackToOverview />
   </div>
 </template>
 

@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import BackToOverview from '@/components/BackToOverview.vue'
 import CenteredSmileyRatingCard from '@/components/VotingElements/CenteredSmileyRatingCard.vue'
 import { exampleQuestions } from '@/data/exampleQuestions'
 
@@ -29,6 +30,8 @@ const question = computed(() =>
         :answer="statement.answer"
       />
     </section>
+
+    <BackToOverview />
   </div>
 </template>
 
