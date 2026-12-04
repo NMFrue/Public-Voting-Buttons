@@ -27,6 +27,9 @@
       <router-link :to="{ name: 'centeredSmileyScale' }">
         Smiley-Skala mittig – Rundfunkgebühren
       </router-link>
+      <router-link :to="{ name: 'smileyCarousel' }">
+        Smiley-Karussell – Rundfunkgebühren
+      </router-link>
     </nav>
   </div>
 </template>
