@@ -5,6 +5,7 @@ import Overview from '../pages/overview.vue'
 import buttons1 from '../pages/buttons1.vue'
 import HookRail from '../pages/hookRail.vue'
 import SmileyScale from '../pages/smileyScale.vue'
+import CenteredSmileyScale from '../pages/centeredSmileyScale.vue'
 
 const routes = [
   { path: '/', name: 'Overview', component: Overview },
@@ -52,6 +53,12 @@ const routes = [
     name: 'compactSmileyScale',
     component: SmileyScale,
     props: { questionId: 'rundfunkgebuehren', compact: true },
+  },
+  {
+    path: '/smiley-skala-mittig',
+    name: 'centeredSmileyScale',
+    component: CenteredSmileyScale,
+    props: { questionId: 'rundfunkgebuehren' },
   },
 ]
 
