@@ -30,6 +30,9 @@
       <router-link :to="{ name: 'smileyCarousel' }">
         Smiley-Karussell – Rundfunkgebühren
       </router-link>
+      <router-link :to="{ name: 'revealedSmileyScale' }">
+        Smiley-Skala mit Einblendung – Rundfunkgebühren
+      </router-link>
     </nav>
   </div>
 </template>

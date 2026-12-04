@@ -7,6 +7,7 @@ import HookRail from '../pages/hookRail.vue'
 import SmileyScale from '../pages/smileyScale.vue'
 import CenteredSmileyScale from '../pages/centeredSmileyScale.vue'
 import SmileyCarousel from '../pages/smileyCarousel.vue'
+import RevealedSmileyScale from '../pages/revealedSmileyScale.vue'
 
 const routes = [
   { path: '/', name: 'Overview', component: Overview },
@@ -65,6 +66,12 @@ const routes = [
     path: '/smiley-karussell',
     name: 'smileyCarousel',
     component: SmileyCarousel,
+    props: { questionId: 'rundfunkgebuehren' },
+  },
+  {
+    path: '/smiley-skala-einblendung',
+    name: 'revealedSmileyScale',
+    component: RevealedSmileyScale,
     props: { questionId: 'rundfunkgebuehren' },
   },
 ]
