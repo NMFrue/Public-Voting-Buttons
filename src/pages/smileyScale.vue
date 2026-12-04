@@ -20,7 +20,7 @@ const question = computed(() =>
     <header class="question-header">
       <h1>{{ question.question }}</h1>
       <p>
-        Tippe auf eine Antwort, um zwischen Zustimmung, Ablehnung und Neutral zu wechseln.
+        Tippe auf den Knopf neben der Antwort, um die Bewertung zu wechseln.
         Mit den Smileys wählst du die Stärke.
       </p>
     </header>

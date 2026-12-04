@@ -1,4 +1,5 @@
 <script setup>
+import RatingCarousel from './RatingCarousel.vue'
 import { useStatementRating, weights } from '@/composables/useStatementRating'
 
 defineProps({
@@ -8,12 +9,6 @@ defineProps({
   },
 })
 
-const toneLabels = {
-  neutral: 'Neutral',
-  positive: 'Zustimmung',
-  negative: 'Ablehnung',
-}
-
 const {
   weightIndex,
   tone,
@@ -21,25 +16,20 @@ const {
   feeling,
   formattedScore,
   triggerLabel,
-  cycleDirection,
   selectWeight,
 } = useStatementRating()
 </script>
 
 <template>
   <article class="rating-card" :data-tone="tone">
-    <button
-      class="rating-trigger"
-      type="button"
-      :aria-label="`${answer} ${triggerLabel}`"
-      @click="cycleDirection"
-    >
+    <div class="rating-header">
       <span class="answer">{{ answer }}</span>
-      <span class="rating-status">
-        <span>{{ toneLabels[tone] }}</span>
-        <span class="score">{{ formattedScore }}</span>
-      </span>
-    </button>
+      <RatingCarousel
+        v-model="tone"
+        :score="formattedScore"
+        :aria-label="`${answer} ${triggerLabel}`"
+      />
+    </div>
 
     <div class="weight-scale" role="group" :aria-label="`Gewichtung für: ${answer}`">
       <button
@@ -91,47 +81,18 @@ const {
   --rating-soft: #fbe7e7;
 }
 
-.rating-trigger {
+.rating-header {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 0.625rem;
-  width: 100%;
   padding: 0.375rem 0.25rem 0.5rem;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
 }
 
 .answer {
   color: #0f172a;
   font-weight: 650;
   line-height: 1.4;
-}
-
-.rating-status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  color: var(--rating-accent);
-  font-size: 0.875rem;
-  font-weight: 650;
-  line-height: 1.25;
-}
-
-.rating-status > span {
-  color: inherit;
-}
-
-.score {
-  min-width: 3rem;
-  padding: 0.25rem 0.375rem;
-  border-radius: 999px;
-  background: var(--rating-soft);
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  white-space: nowrap;
 }
 
 .weight-scale {
@@ -179,14 +140,12 @@ const {
 }
 
 @media (hover: hover) {
-  .rating-trigger:hover .score,
   .weight-choice:enabled:hover {
     background: var(--rating-soft);
     box-shadow: inset 0 0 0 1px var(--rating-border);
   }
 }
 
-.rating-trigger:focus-visible,
 .weight-choice:focus-visible {
   outline: 2px solid #1e3a8a;
   outline-offset: 2px;
