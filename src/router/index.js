@@ -4,6 +4,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import Overview from '../pages/overview.vue'
 import buttons1 from '../pages/buttons1.vue'
 import HookRail from '../pages/hookRail.vue'
+import SmileyScale from '../pages/smileyScale.vue'
 
 const routes = [
   { path: '/', name: 'Overview', component: Overview },
@@ -19,6 +20,31 @@ const routes = [
     path: '/haken-schiene/windkraftanlagen',
     name: 'hookRailWind',
     component: HookRail,
+    props: { questionId: 'windkraftanlagen' },
+  },
+  {
+    path: '/haken-schiene/32.7.2.1/rundfunkgebuehren',
+    name: 'hookRailBroadcastExclusive',
+    component: HookRail,
+    props: { questionId: 'rundfunkgebuehren', autoRejectOnFirstRating: true },
+  },
+  {
+    path: '/haken-schiene/32.7.2.1/windkraftanlagen',
+    name: 'hookRailWindExclusive',
+    component: HookRail,
+    props: { questionId: 'windkraftanlagen', autoRejectOnFirstRating: true },
+  },
+  { path: '/smiley-skala', redirect: { name: 'smileyScaleBroadcast' } },
+  {
+    path: '/smiley-skala/rundfunkgebuehren',
+    name: 'smileyScaleBroadcast',
+    component: SmileyScale,
+    props: { questionId: 'rundfunkgebuehren' },
+  },
+  {
+    path: '/smiley-skala/windkraftanlagen',
+    name: 'smileyScaleWind',
+    component: SmileyScale,
     props: { questionId: 'windkraftanlagen' },
   },
 ]

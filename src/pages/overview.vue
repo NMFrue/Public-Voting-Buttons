@@ -9,6 +9,18 @@
       <router-link :to="{ name: 'hookRailWind' }">
         M32.7.2 – Haken-Schiene: Windkraftanlagen
       </router-link>
+      <router-link :to="{ name: 'hookRailBroadcastExclusive' }">
+        M32.7.2.1 – Haken-Schiene: Rundfunkgebühren
+      </router-link>
+      <router-link :to="{ name: 'hookRailWindExclusive' }">
+        M32.7.2.1 – Haken-Schiene: Windkraftanlagen
+      </router-link>
+      <router-link :to="{ name: 'smileyScaleBroadcast' }">
+        Smiley-Skala – Rundfunkgebühren
+      </router-link>
+      <router-link :to="{ name: 'smileyScaleWind' }">
+        Smiley-Skala – Windkraftanlagen
+      </router-link>
     </nav>
   </div>
 </template>

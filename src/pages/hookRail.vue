@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import HookRailRatingCard from '@/components/VotingElements/HookRailRatingCard.vue'
 import { exampleQuestions } from '@/data/exampleQuestions'
 
@@ -8,22 +8,50 @@ const props = defineProps({
     type: String,
     required: true,
   },
+  autoRejectOnFirstRating: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const question = computed(() =>
   exampleQuestions.find((entry) => entry.id === props.questionId),
 )
+
+const directionsByAnswer = ref(new Map())
+
+watch([() => props.questionId, () => props.autoRejectOnFirstRating], () => {
+  directionsByAnswer.value.clear()
+})
+
+function updateDirection(answer, direction) {
+  const directions = directionsByAnswer.value
+  const isFirstRating = directions.size === 0
+  directions.set(answer, direction)
+
+  if (props.autoRejectOnFirstRating && isFirstRating) {
+    for (const statement of question.value.statements) {
+      if (statement.answer !== answer) directions.set(statement.answer, -1)
+    }
+  }
+}
 </script>
 
 <template>
   <div v-if="question" class="hook-rail-page">
     <h1>{{ question.question }}</h1>
 
-    <section class="rating-list" aria-label="Antworten bewerten">
+    <section
+      :key="`${questionId}:${autoRejectOnFirstRating}`"
+      class="rating-list"
+      aria-label="Antworten bewerten"
+    >
       <HookRailRatingCard
         v-for="statement in question.statements"
         :key="statement.answer"
         :statement="statement"
+        :direction="directionsByAnswer.get(statement.answer) ?? 0"
+        @update:direction="updateDirection(statement.answer, $event)"
       />
     </section>
   </div>
