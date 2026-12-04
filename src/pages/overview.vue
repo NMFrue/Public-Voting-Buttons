@@ -21,6 +21,9 @@
       <router-link :to="{ name: 'smileyScaleWind' }">
         Smiley-Skala – Windkraftanlagen
       </router-link>
+      <router-link :to="{ name: 'compactSmileyScale' }">
+        Smiley-Skala kompakt – Rundfunkgebühren
+      </router-link>
     </nav>
   </div>
 </template>

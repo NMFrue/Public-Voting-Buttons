@@ -18,6 +18,11 @@ const {
   triggerLabel,
   selectWeight,
 } = useStatementRating()
+
+function selectWeightAndActivate(index) {
+  if (tone.value === 'neutral') tone.value = 'positive'
+  selectWeight(index)
+}
 </script>
 
 <template>
@@ -31,24 +36,32 @@ const {
       />
     </div>
 
-    <div class="weight-scale" role="group" :aria-label="`Gewichtung für: ${answer}`">
-      <button
-        v-for="(weight, index) in weights"
-        :key="weight"
-        class="weight-choice"
-        type="button"
-        :disabled="tone === 'neutral'"
-        :aria-label="scale[weight][1]"
-        :aria-pressed="tone !== 'neutral' && weightIndex === index"
-        @click="selectWeight(index)"
-      >
-        <span class="smiley" aria-hidden="true">{{ scale[weight][0] }}</span>
-      </button>
-    </div>
+    <slot
+      name="weighting"
+      :tone="tone"
+      :weight-index="weightIndex"
+      :scale="scale"
+      :select-weight="selectWeightAndActivate"
+    >
+      <div class="weight-scale" role="group" :aria-label="`Gewichtung für: ${answer}`">
+        <button
+          v-for="(weight, index) in weights"
+          :key="weight"
+          class="weight-choice"
+          type="button"
+          :disabled="tone === 'neutral'"
+          :aria-label="scale[weight][1]"
+          :aria-pressed="tone !== 'neutral' && weightIndex === index"
+          @click="selectWeight(index)"
+        >
+          <span class="smiley" aria-hidden="true">{{ scale[weight][0] }}</span>
+        </button>
+      </div>
 
-    <span class="visually-hidden" role="status">
-      {{ feeling[1] }}, {{ formattedScore }} Punkte
-    </span>
+      <span class="visually-hidden" role="status">
+        {{ feeling[1] }}, {{ formattedScore }} Punkte
+      </span>
+    </slot>
   </article>
 </template>
 

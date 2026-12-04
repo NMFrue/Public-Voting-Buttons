@@ -47,6 +47,12 @@ const routes = [
     component: SmileyScale,
     props: { questionId: 'windkraftanlagen' },
   },
+  {
+    path: '/smiley-skala-kompakt',
+    name: 'compactSmileyScale',
+    component: SmileyScale,
+    props: { questionId: 'rundfunkgebuehren', compact: true },
+  },
 ]
 
 const router = createRouter({

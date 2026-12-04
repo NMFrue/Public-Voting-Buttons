@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import CompactSmileyWeights from '@/components/VotingElements/CompactSmileyWeights.vue'
 import SmileyScaleRatingCard from '@/components/VotingElements/SmileyScaleRatingCard.vue'
 import { exampleQuestions } from '@/data/exampleQuestions'
 
@@ -8,6 +9,7 @@ const props = defineProps({
     type: String,
     required: true,
   },
+  compact: Boolean,
 })
 
 const question = computed(() =>
@@ -25,12 +27,22 @@ const question = computed(() =>
       </p>
     </header>
 
-    <section class="rating-list" aria-label="Antworten bewerten">
+    <section :key="compact" class="rating-list" aria-label="Antworten bewerten">
       <SmileyScaleRatingCard
         v-for="statement in question.statements"
         :key="statement.answer"
         :answer="statement.answer"
-      />
+      >
+        <template v-if="compact" #weighting="{ tone, weightIndex, scale, selectWeight }">
+          <CompactSmileyWeights
+            :answer="statement.answer"
+            :tone="tone"
+            :weight-index="weightIndex"
+            :scale="scale"
+            @select="selectWeight"
+          />
+        </template>
+      </SmileyScaleRatingCard>
     </section>
   </div>
 </template>
