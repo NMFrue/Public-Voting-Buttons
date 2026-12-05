@@ -91,6 +91,7 @@ function finishFeedbackStep(event) {
         :tone="tone"
         :score="formattedScore"
         :rated="rated"
+        use-checkmark
         :aria-label="rated ? `${answer} ${triggerLabel}` : `${answer} Unbewertet, Standardwert minus eins. Anklicken schaltet weiter zu Zustimmung.`"
         @advance="advance"
       />
