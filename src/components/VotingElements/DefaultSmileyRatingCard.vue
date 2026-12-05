@@ -32,10 +32,13 @@ function advance() {
 }
 
 function showFeedback(index, held = false) {
+  const sign = tone.value === 'negative' ? '−' : '+'
+  const points = String(weights[index]).replace('.', ',')
+
   feedback.value = {
     id: ++nextFeedbackId,
     index,
-    text: emotions[tone.value][index],
+    text: `${emotions[tone.value][index]} ${sign}${points}`,
     phase: 'is-rising',
     held,
   }
@@ -197,7 +200,6 @@ function finishFeedbackStep(event) {
   display: grid;
   min-height: 3rem;
   padding: 0.375rem 0.25rem 0.125rem;
-  border-top: 1px solid var(--rating-border);
 }
 
 .rating-label {
