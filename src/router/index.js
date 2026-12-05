@@ -8,6 +8,7 @@ import SmileyScale from '../pages/smileyScale.vue'
 import CenteredSmileyScale from '../pages/centeredSmileyScale.vue'
 import SmileyCarousel from '../pages/smileyCarousel.vue'
 import RevealedSmileyScale from '../pages/revealedSmileyScale.vue'
+import DefaultSmileyScale from '../pages/defaultSmileyScale.vue'
 
 const routes = [
   { path: '/', name: 'Overview', component: Overview },
@@ -72,6 +73,12 @@ const routes = [
     path: '/smiley-skala-einblendung',
     name: 'revealedSmileyScale',
     component: RevealedSmileyScale,
+    props: { questionId: 'rundfunkgebuehren' },
+  },
+  {
+    path: '/smiley-skala-standardwert',
+    name: 'defaultSmileyScale',
+    component: DefaultSmileyScale,
     props: { questionId: 'rundfunkgebuehren' },
   },
 ]

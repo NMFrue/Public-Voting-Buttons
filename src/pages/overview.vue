@@ -33,6 +33,9 @@
       <router-link :to="{ name: 'revealedSmileyScale' }">
         Smiley-Skala mit Einblendung – Rundfunkgebühren
       </router-link>
+      <router-link :to="{ name: 'defaultSmileyScale' }">
+        Smiley-Skala mit Standardwert −1 – Rundfunkgebühren
+      </router-link>
     </nav>
   </div>
 </template>
