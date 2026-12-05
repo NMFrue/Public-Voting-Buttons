@@ -23,7 +23,6 @@ function showDefaultInfo() {
   <div v-if="question" class="default-smiley-page" lang="de">
     <header class="question-header">
       <h1>{{ question.question }}</h1>
-      <p>Tippe auf den Knopf neben einer Antwort. Mit den Smileys wählst du die Stärke der Bewertung.</p>
     </header>
 
     <section class="rating-list" aria-label="Antworten bewerten">
@@ -81,12 +80,6 @@ function showDefaultInfo() {
   font-size: clamp(1.5rem, 5vw, 2rem);
   line-height: 1.15;
   text-wrap: balance;
-}
-
-.question-header p {
-  margin: 0.625rem 0 0;
-  color: #475569;
-  line-height: 1.5;
 }
 
 .rating-list {

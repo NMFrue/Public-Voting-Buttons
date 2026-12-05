@@ -22,10 +22,6 @@ const question = computed(() =>
   <div v-if="question" class="smiley-page" lang="de">
     <header class="question-header">
       <h1>{{ question.question }}</h1>
-      <p>
-        Tippe auf den Knopf neben der Antwort, um die Bewertung zu wechseln.
-        Mit den Smileys wählst du die Stärke.
-      </p>
     </header>
 
     <section :key="compact" class="rating-list" aria-label="Antworten bewerten">
@@ -54,7 +50,6 @@ const question = computed(() =>
 .smiley-page {
   /* Grundfarben der Frageansicht aus politic-project. */
   --page-text: #0f172a;
-  --page-muted: #475569;
   --page-background: #f1f5f9;
 
   position: relative;
@@ -84,12 +79,6 @@ const question = computed(() =>
   font-size: clamp(1.5rem, 5vw, 2rem);
   line-height: 1.15;
   text-wrap: balance;
-}
-
-.question-header p {
-  margin: 0.625rem 0 0;
-  color: var(--page-muted);
-  line-height: 1.5;
 }
 
 .rating-list {
