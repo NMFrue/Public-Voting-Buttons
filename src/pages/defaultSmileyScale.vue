@@ -43,7 +43,10 @@ function showDefaultInfo() {
     >
       <h2 id="default-info-title">Standardbewertung</h2>
       <p>Der Default mit einer Bewertung von -1 wird bei der Bewertung der ersten Aussage dieser Frage automatisch übernommen.</p>
-      <p><strong>Warum?</strong> Damit Parteien bestraft werden, die widersprüchliche Aussagen treffen oder einfach alles sagen.</p>
+      <p>
+        <strong>Warum?</strong> Damit Parteien, die einfach alle Antworten geben, selbst wenn diese
+        widersprüchlich sind, nicht nur Pluspunkte bekommen.
+      </p>
       <form method="dialog">
         <button type="submit" autofocus>Schließen</button>
       </form>
